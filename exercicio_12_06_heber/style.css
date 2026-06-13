@@ -1,0 +1,612 @@
+/* ============================================================
+   PRENSA-H5 — IHM de Monitoramento Hidráulico
+   style.css  |  Prof. Heber Castro — SENAI DWFE
+   ============================================================ */
+
+/* ---------- Reset & Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Paleta industrial */
+    --bg-root: #4a433d;
+    --bg-surface: #6d5a4b;
+    --bg-card: #564b43;
+    --bg-card-hd: #625f59;
+
+    --accent-amber: #f5a623;
+    --accent-red: #e53935;
+    --accent-green: #00e676;
+    --accent-blue: #29b6f6;
+    --accent-yellow: #ffee58;
+
+    --text-primary: #e8e8e8;
+    --text-muted: #5a5a5a;
+    --text-dim: #333333;
+
+    --border-dim: #2a2a2a;
+    --border-glow: #f5a62355;
+
+    --font-display: 'Orbitron', 'Share Tech Mono', monospace;
+    --font-data: 'Share Tech Mono', monospace;
+    --font-body: 'Share Tech Mono', sans-serif;
+
+    --radius-card: 6px;
+    --radius-btn: 4px;
+
+    /* Transição padrão */
+    --transition: 0.4s ease;
+}
+
+/* Redução de movimento (acessibilidade) */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ---------- Documento ---------- */
+html {
+    height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--bg-root);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* ---------- Cabeçalho ---------- */
+.ihm-header {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-dim);
+}
+
+.header-bar {
+    height: 3px;
+    background: linear-gradient(90deg,
+            var(--accent-red) 0%,
+            var(--accent-amber) 50%,
+            var(--accent-red) 100%);
+}
+
+.header-icon {
+    font-size: 2rem;
+    color: var(--accent-amber);
+    animation: spinGear 8s linear infinite;
+    display: inline-block;
+}
+
+.header-eyebrow {
+    font-family: var(--font-data);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.header-title {
+    font-family: var(--font-display);
+    font-size: clamp(0.85rem, 2vw, 1.15rem);
+    font-weight: 700;
+    color: var(--accent-amber);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.header-clock {
+    font-family: var(--font-data);
+    font-size: 1.05rem;
+    color: var(--accent-blue);
+    letter-spacing: 0.1em;
+    min-width: 5ch;
+}
+
+/* Badge de conexão (header) */
+.badge-status {
+    font-family: var(--font-display);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    padding: 0.35em 0.75em;
+    border-radius: var(--radius-btn);
+    border: 1px solid currentColor;
+    transition: color var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.badge-offline {
+    color: var(--text-muted);
+    border-color: var(--text-dim);
+    background: transparent;
+}
+
+.badge-online {
+    color: var(--accent-green);
+    border-color: var(--accent-green);
+    background: #00e67611;
+}
+
+.badge-erro {
+    color: var(--accent-red);
+    border-color: var(--accent-red);
+    background: #e5393511;
+}
+
+/* Pulso do indicador de status */
+.pulse-dot {
+    font-size: 0.45rem;
+    vertical-align: middle;
+}
+
+.badge-online .pulse-dot {
+    animation: pulseDot 1.4s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.15;
+    }
+}
+
+/* ---------- Cards ---------- */
+.ihm-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.ihm-card-header {
+    display: flex;
+    align-items: center;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-dim);
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+}
+
+.card-tag {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--accent-amber);
+    letter-spacing: 0.14em;
+}
+
+.card-subtag {
+    font-family: var(--font-data);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    margin-left: 0.25rem;
+}
+
+/* Badge de status do equipamento */
+.equip-badge {
+    font-family: var(--font-display);
+    font-size: 0.55rem;
+    letter-spacing: 0.18em;
+    padding: 0.25em 0.65em;
+    border-radius: 2px;
+    border: 1px solid currentColor;
+    transition: color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.equip-offline {
+    color: var(--text-dim);
+    border-color: var(--text-dim);
+    background: transparent;
+}
+
+.equip-online {
+    color: var(--accent-green);
+    border-color: var(--accent-green);
+    background: #00e67608;
+    box-shadow: 0 0 8px var(--accent-green), 0 0 20px #00e67622;
+}
+
+.equip-alerta {
+    color: var(--accent-yellow);
+    border-color: var(--accent-yellow);
+    background: #ffee5808;
+    box-shadow: 0 0 8px var(--accent-yellow);
+}
+
+.equip-critico {
+    color: var(--accent-red);
+    border-color: var(--accent-red);
+    background: #e5393508;
+    animation: blinkRed 0.7s step-end infinite;
+}
+
+@keyframes blinkRed {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.25;
+    }
+}
+
+.equip-erro {
+    color: var(--accent-red);
+    border-color: var(--accent-red);
+    background: transparent;
+}
+
+/* ---------- Display Digital ---------- */
+.display-wrapper {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    background: var(--bg-root);
+    border: 1px solid var(--border-dim);
+    border-radius: var(--radius-card);
+    position: relative;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.display-value {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 8vw, 4rem);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    transition: color var(--transition), text-shadow var(--transition), opacity var(--transition);
+}
+
+.display-unit {
+    font-size: 0.45em;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    vertical-align: middle;
+    opacity: 0.7;
+}
+
+/* Estados do display */
+.display-offline {
+    color: var(--text-dim);
+    text-shadow: none;
+    opacity: 0.4;
+}
+
+.display-loading {
+    opacity: 0.35;
+    color: var(--accent-amber);
+}
+
+.display-online {
+    color: var(--accent-green);
+    /* Efeito de brilho (Glow) quando Online */
+    text-shadow:
+        0 0 12px var(--accent-green),
+        0 0 30px #00e67644,
+        0 0 60px #00e67622;
+}
+
+.display-alerta {
+    color: var(--accent-yellow);
+    text-shadow:
+        0 0 12px var(--accent-yellow),
+        0 0 30px #ffee5844;
+}
+
+.display-critico {
+    color: var(--accent-red);
+    text-shadow:
+        0 0 12px var(--accent-red),
+        0 0 30px #e5393544;
+    animation: flickerCritico 2.5s ease-in-out infinite;
+}
+
+.display-erro {
+    color: var(--accent-red);
+    text-shadow: none;
+    opacity: 0.6;
+}
+
+@keyframes flickerCritico {
+
+    0%,
+    93%,
+    100% {
+        opacity: 1;
+    }
+
+    95% {
+        opacity: 0.65;
+    }
+}
+
+.display-label {
+    font-family: var(--font-data);
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+}
+
+/* Spinner de carregamento */
+.spinner-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--bg-root);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    z-index: 2;
+}
+
+.spinner-label {
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    color: var(--accent-amber);
+    letter-spacing: 0.18em;
+    animation: spinnerPulse 1s ease-in-out infinite;
+}
+
+@keyframes spinnerPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+/* ---------- Barra de Progresso ---------- */
+.progress-section {
+    padding: 0 0.25rem;
+}
+
+.progress-label {
+    font-family: var(--font-data);
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+}
+
+.ihm-progress {
+    background: var(--bg-root);
+    border: 1px solid var(--border-dim);
+    height: 14px;
+    border-radius: 2px;
+}
+
+.ihm-progress .progress-bar {
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+        background-color var(--transition);
+}
+
+/* Cores da barra */
+.barra-normal {
+    background-color: var(--accent-green) !important;
+}
+
+.barra-alerta {
+    background-color: var(--accent-yellow) !important;
+}
+
+.barra-critico {
+    background-color: var(--accent-red) !important;
+}
+
+/* Legenda de zonas */
+.zone-legend {
+    font-family: var(--font-data);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+}
+
+.zone.normal {
+    color: var(--accent-green);
+}
+
+.zone.alerta {
+    color: var(--accent-yellow);
+}
+
+.zone.critico {
+    color: var(--accent-red);
+}
+
+/* ---------- Alerta de Erro (O Disjuntor) ---------- */
+.ihm-alert {
+    background: #1a0000;
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+    border-radius: var(--radius-card);
+    font-family: var(--font-data);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+}
+
+.erro-detalhe {
+    color: #ff8a80;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+}
+
+/* ---------- Botão de Ação ---------- */
+.btn-ihm {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--bg-root);
+    background: var(--accent-amber);
+    border: none;
+    border-radius: var(--radius-btn);
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    transition: background var(--transition), box-shadow var(--transition), transform 0.1s;
+    width: 100%;
+    text-transform: uppercase;
+}
+
+.btn-ihm:hover {
+    background: #ffd166;
+    box-shadow: 0 0 18px var(--accent-amber), 0 0 40px #f5a62333;
+}
+
+.btn-ihm:active {
+    transform: scale(0.98);
+}
+
+.btn-ihm:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ---------- Log de Eventos ---------- */
+.event-log {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 340px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-dim) transparent;
+}
+
+.event-log::-webkit-scrollbar {
+    width: 4px;
+}
+
+.event-log::-webkit-scrollbar-thumb {
+    background: var(--border-dim);
+    border-radius: 4px;
+}
+
+.log-item {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    padding: 0.45rem 0.6rem;
+    border-left: 2px solid transparent;
+    border-radius: 2px;
+    background: var(--bg-root);
+    font-family: var(--font-data);
+    font-size: 0.7rem;
+    animation: fadeInLog 0.3s ease;
+}
+
+@keyframes fadeInLog {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.log-time {
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.log-msg {
+    color: var(--text-primary);
+    line-height: 1.4;
+}
+
+.log-info {
+    border-left-color: var(--accent-blue);
+}
+
+.log-success {
+    border-left-color: var(--accent-green);
+}
+
+.log-warning {
+    border-left-color: var(--accent-yellow);
+}
+
+.log-error {
+    border-left-color: var(--accent-red);
+}
+
+.log-success .log-msg {
+    color: var(--accent-green);
+}
+
+.log-error .log-msg {
+    color: #ff8a80;
+}
+
+.log-warning .log-msg {
+    color: var(--accent-yellow);
+}
+
+/* ---------- Rodapé ---------- */
+.ihm-footer {
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-dim);
+    padding: 0.65rem 1.5rem;
+    font-family: var(--font-data);
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-align: center;
+}
+
+/* ---------- Utilitários responsivos ---------- */
+@media (max-width: 576px) {
+    .ihm-card {
+        padding: 1rem;
+    }
+
+    .display-value {
+        font-size: 2.4rem;
+    }
+}
